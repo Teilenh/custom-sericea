@@ -13,9 +13,10 @@ dnf5 install -y \
 dnf5 config-manager setopt terra-mesa.enabled=false
 
 #because now I need terraform, and yes Indeed THE PACKAGE IS NOT ON THE FEDORA REPO, ARGH 
-wget -O /etc/yum.repos.d/hashicorp.repo https://rpm.releases.hashicorp.com/fedora/hashicorp.repo
-yum list available | grep hashicorp
-dnf -y install terraform
+# Terraform
+dnf5 config-manager addrepo \
+    --from-repofile=https://rpm.releases.hashicorp.com/fedora/hashicorp.repo \
+    --overwrite
 
 MESA_TERRA_PACKAGES=(
   mesa-filesystem.x86_64
@@ -108,6 +109,8 @@ PACKAGES=(
   slurp
   wl-clipboard
   libxkbcommon
+  oo7-cli
+  terraform
 )
 GAMING_PACKAGES=(
   vkBasalt.x86_64
