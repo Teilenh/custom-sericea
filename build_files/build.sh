@@ -12,21 +12,10 @@ dnf5 install -y \
   terra-release-mesa
 dnf5 config-manager setopt terra-mesa.enabled=false
 
-
-#VS-codium 
-tee -a /etc/yum.repos.d/vscodium.repo << 'EOF'
-[gitlab.com_paulcarroty_vscodium_repo]
-name=gitlab.com_paulcarroty_vscodium_repo
-baseurl=https://paulcarroty.gitlab.io/vscodium-deb-rpm-repo/rpms/
-enabled=1
-gpgcheck=1
-repo_gpgcheck=1
-gpgkey=https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg
-metadata_expire=1h
-EOF
-
-# this list packages to install from fedora repos and LACT
-#LACT=$(curl -s https://api.github.com/repos/ilya-zlobintsev/LACT/releases/latest | grep -oP 'https://github\.com/ilya-zlobintsev/LACT/releases/download/[^"]*lact-headless[^"]*fedora-44\.rpm' | head -n 1)
+#because now I need terraform, and yes Indeed THE PACKAGE IS NOT ON THE FEDORA REPO, ARGH 
+wget -O /etc/yum.repos.d/hashicorp.repo https://rpm.releases.hashicorp.com/fedora/hashicorp.repo
+yum list available | grep hashicorp
+dnf -y install terraform
 
 MESA_TERRA_PACKAGES=(
   mesa-filesystem.x86_64
@@ -79,6 +68,7 @@ PACKAGES=(
   gamemode
   wl-mirror
   jq
+  codium
   pamixer
   cabextract
   xfce-polkit
@@ -108,8 +98,8 @@ PACKAGES=(
   sway-audio-idle-inhibit
   jetbrainsmono-nerd-fonts
   folder-color-switcher-nemo
-  google-noto-sans-math-fonts 
-  google-noto-color-emoji-fonts 
+  google-noto-sans-math-fonts
+  google-noto-color-emoji-fonts
   google-noto-sans-symbols-2-fonts
   SwayNotificationCenter-zsh-completion
   mangowm
