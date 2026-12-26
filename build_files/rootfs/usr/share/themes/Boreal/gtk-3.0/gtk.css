@@ -1,0 +1,537 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
+
+@define-color boreal_canvas #E5DFD3;
+@define-color boreal_panel #DED8CD;
+@define-color boreal_view #E5DFD3;
+@define-color boreal_inset #D8D2C7;
+@define-color boreal_raised #EBE5DB;
+@define-color boreal_hover #D7D9D8;
+@define-color boreal_pressed #CDD2D2;
+@define-color boreal_border #B8B3AA;
+@define-color boreal_divider #C9C3B9;
+@define-color boreal_scroll_thumb #77766F;
+@define-color boreal_text #38383D;
+@define-color boreal_muted #5A5D61;
+@define-color boreal_disabled #68696A;
+@define-color boreal_accent #55718D;
+@define-color boreal_accent_hover #496582;
+@define-color boreal_on_accent #FFF8EB;
+@define-color boreal_selection #C6D4DF;
+@define-color boreal_on_selection #303B45;
+@define-color boreal_link #456773;
+@define-color boreal_visited_link #694C7A;
+@define-color boreal_icon_hover #28636C;
+@define-color boreal_yellow #745421;
+@define-color boreal_orange #964B18;
+@define-color boreal_red #B22F31;
+@define-color boreal_green #4D673F;
+@define-color boreal_danger_surface #F1DAD4;
+@define-color boreal_warning_surface #F0E2CE;
+@define-color theme_fg_color #38383D;
+@define-color theme_bg_color #E5DFD3;
+@define-color theme_text_color #38383D;
+@define-color theme_base_color #E5DFD3;
+@define-color theme_selected_bg_color #C6D4DF;
+@define-color theme_selected_fg_color #303B45;
+@define-color theme_unfocused_fg_color #5A5D61;
+@define-color theme_unfocused_text_color #38383D;
+@define-color theme_unfocused_bg_color #E5DFD3;
+@define-color theme_unfocused_base_color #E5DFD3;
+@define-color theme_unfocused_selected_bg_color #C6D4DF;
+@define-color theme_unfocused_selected_fg_color #303B45;
+@define-color insensitive_bg_color #DED8CD;
+@define-color insensitive_fg_color #68696A;
+@define-color insensitive_base_color #E5DFD3;
+@define-color borders #B8B3AA;
+@define-color unfocused_borders #B8B3AA;
+@define-color content_view_bg #E5DFD3;
+@define-color text_view_bg #E5DFD3;
+@define-color link_color #456773;
+@define-color warning_color #964B18;
+@define-color error_color #B22F31;
+@define-color success_color #4D673F;
+
+/* GTK 3 and 4 share the same node names for these controls. */
+window {
+  font-weight: 500;
+}
+
+.background, .background:backdrop {
+  color: @boreal_text;
+  background-color: @boreal_canvas;
+}
+
+.view, iconview, treeview.view, textview, columnview,
+.view:backdrop, iconview:backdrop, treeview.view:backdrop, textview:backdrop,
+columnview:backdrop {
+  color: @boreal_text;
+  background-color: @boreal_view;
+}
+
+textview text, textview text:backdrop, .view text:backdrop, iconview text:backdrop {
+  color: @boreal_text;
+  background-color: transparent;
+}
+
+headerbar, menubar, toolbar, box.toolbar, actionbar > revealer > box, statusbar,
+headerbar:backdrop, .titlebar:backdrop:not(headerbar), menubar:backdrop,
+toolbar:backdrop, box.toolbar:backdrop, actionbar > revealer > box:backdrop, statusbar:backdrop {
+  color: @boreal_text;
+  background-color: @boreal_panel;
+  background-image: none;
+  border-color: @boreal_divider;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.sidebar, .sidebar:backdrop {
+  color: @boreal_text;
+  background-color: @boreal_inset;
+  border-color: @boreal_divider;
+}
+
+headerbar, toolbar {
+  padding: 3px 6px;
+}
+
+headerbar .title, windowtitle .title, .titlebar:not(headerbar) .title, .heading {
+  font-size: 12pt;
+  font-weight: 600;
+}
+
+.title-1 {
+  font-size: 14pt;
+  font-weight: 700;
+}
+
+.monospace, label.numeric, spinbutton, spinbutton entry, spinbutton > text {
+  font-family: "Lilex Nerd Font", monospace;
+}
+
+window.dialog.background, window.dialog.background:backdrop,
+dialog.background, dialog.background:backdrop,
+messagedialog.background, messagedialog.background:backdrop {
+  color: @boreal_text;
+  background-color: @boreal_raised;
+}
+
+filechooser .dialog-action-box, filechooser .dialog-action-box:backdrop {
+  border-top: 1px solid @boreal_divider;
+}
+
+popover contents, popover.menu > contents, menu, .menu {
+  color: @boreal_text;
+  background-color: @boreal_raised;
+  border: 1px solid @boreal_border;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+menuitem:hover, modelbutton:hover, popover.menu modelbutton:hover,
+list row:hover, listview row:hover,
+columnview row:hover, gridview child:hover {
+  background-color: @boreal_hover;
+}
+
+menuitem, modelbutton {
+  border-radius: 4px;
+}
+
+menuitem:focus, modelbutton:focus, popover.menu modelbutton:focus {
+  color: @boreal_on_selection;
+  background-color: @boreal_selection;
+}
+
+button, entry, spinbutton, scale trough, progressbar trough {
+  border-color: @boreal_border;
+  border-radius: 4px;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+button, button:backdrop, dropdown > button:backdrop {
+  color: @boreal_text;
+  background-color: @boreal_raised;
+  background-image: none;
+  border-color: @boreal_border;
+  box-shadow: none;
+  padding: 3px 8px;
+  min-height: 22px;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+button.flat, button.flat:backdrop, headerbar button.titlebutton,
+headerbar button.titlebutton:backdrop, windowcontrols button, windowcontrols button:backdrop {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+headerbar button.titlebutton, windowcontrols button {
+  border-radius: 6px;
+}
+
+button:hover, button:hover:backdrop {
+  color: @boreal_text;
+  background-color: mix(@boreal_hover, @boreal_link, 0.12);
+  background-image: none;
+  border-color: mix(@boreal_border, @boreal_link, 0.24);
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+headerbar button.titlebutton:hover, windowcontrols button:hover {
+  color: @boreal_icon_hover;
+  background-color: mix(@boreal_hover, @boreal_link, 0.12);
+}
+
+button.image-button:hover:not(:disabled):not(.suggested-action):not(.destructive-action) image {
+  color: @boreal_icon_hover;
+}
+
+button:active, button:checked, button.flat:active, button.flat:checked,
+button:active:backdrop, button:checked:backdrop, button.flat:active:backdrop,
+button.flat:checked:backdrop, headerbar button.toggle:checked:backdrop,
+headerbar stackswitcher > button:checked:backdrop {
+  color: @boreal_text;
+  background-color: @boreal_pressed;
+  background-image: none;
+  box-shadow: none;
+}
+
+button.suggested-action, button.suggested-action:backdrop,
+button.suggested-action:active, button.suggested-action:checked,
+button.suggested-action:active:backdrop, button.suggested-action:checked:backdrop {
+  color: @boreal_on_accent;
+  background-color: @boreal_accent;
+  background-image: none;
+  border-color: @boreal_accent;
+  box-shadow: none;
+}
+
+button.suggested-action:hover {
+  color: @boreal_on_accent;
+  background-color: mix(@boreal_accent, @boreal_accent_hover, 0.60);
+  background-image: none;
+  border-color: @boreal_accent;
+  box-shadow: none;
+}
+
+button.destructive-action, button.destructive-action:backdrop {
+  color: @boreal_red;
+  background-color: @boreal_danger_surface;
+  background-image: none;
+  border-color: @boreal_red;
+  box-shadow: none;
+}
+
+button.destructive-action:hover, button.destructive-action:active,
+button.destructive-action:checked, button.destructive-action:active:backdrop,
+button.destructive-action:checked:backdrop {
+  color: @boreal_red;
+  background-color: mix(@boreal_danger_surface, @boreal_canvas, 0.22);
+  background-image: none;
+  border-color: @boreal_red;
+  box-shadow: none;
+}
+
+entry, spinbutton, entry:backdrop, spinbutton:backdrop:not(.vertical) {
+  color: @boreal_text;
+  caret-color: @boreal_text;
+  background-color: @boreal_inset;
+  background-image: none;
+  border-color: @boreal_border;
+  min-height: 22px;
+}
+
+entry:disabled, entry:disabled:backdrop {
+  caret-color: @boreal_disabled;
+}
+
+entry { padding: 3px 7px; }
+spinbutton entry, spinbutton button { border-radius: 0; }
+.linked > :not(:only-child) { border-radius: 0; }
+.linked > :first-child { border-radius: 4px 0 0 4px; }
+.linked > :last-child { border-radius: 0 4px 4px 0; }
+.linked > :only-child { border-radius: 4px; }
+.linked.vertical > :first-child { border-radius: 4px 4px 0 0; }
+.linked.vertical > :last-child { border-radius: 0 0 4px 4px; }
+.linked.vertical > :only-child { border-radius: 4px; }
+
+button:focus:not(:backdrop), check:focus:not(:backdrop), radio:focus:not(:backdrop),
+switch:focus:not(:backdrop), notebook tab:focus:not(:backdrop) {
+  outline-color: @boreal_accent;
+  outline-offset: -2px;
+  outline-width: 2px;
+}
+
+entry:focus:not(:backdrop), spinbutton:focus:not(:backdrop) {
+  border-color: @boreal_accent;
+  box-shadow: inset 0 0 0 1px @boreal_accent;
+}
+
+button:disabled, button:disabled:backdrop, button:disabled:active:backdrop,
+button:disabled:checked:backdrop, button.suggested-action:disabled,
+button.suggested-action:disabled:backdrop, button.suggested-action:disabled:active,
+button.suggested-action:disabled:checked, button.destructive-action:disabled,
+button.destructive-action:disabled:backdrop, entry:disabled, entry:disabled:backdrop,
+spinbutton:disabled, spinbutton:disabled:backdrop:not(.vertical), .view:disabled {
+  color: @boreal_disabled;
+  background-color: @boreal_panel;
+  background-image: none;
+  border-color: @boreal_border;
+  box-shadow: none;
+}
+
+button.flat:disabled, button.flat:disabled:backdrop {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.view:selected, .view:selected:focus, treeview.view:selected,
+.view:selected:backdrop, treeview.view:selected:backdrop, iconview:selected:backdrop,
+list row:selected, listview row:selected, columnview row:selected,
+gridview child:selected, iconview:selected, iconview .cell:selected,
+textview text selection, textview text:selected:backdrop, entry selection,
+.view text selection, .view text:selected:backdrop, iconview text selection, editablelabel selection,
+calendar:selected, calendar day:selected, calendar > grid > label.day-number:selected {
+  color: @boreal_on_selection;
+  background-color: @boreal_selection;
+  text-shadow: none;
+}
+
+iconview:selected, iconview .cell:selected, list row:selected, listview row:selected,
+columnview row:selected, gridview child:selected {
+  border-radius: 3px;
+}
+
+list row, listview row, columnview row, gridview child {
+  transition: background-color 150ms ease-out;
+}
+
+placessidebar row:selected, placessidebar row:selected:hover,
+.navigation-sidebar > row:selected, .navigation-sidebar > row:selected:hover {
+  color: @boreal_on_selection;
+  background-color: @boreal_selection;
+  box-shadow: inset 2px 0 @boreal_accent_hover;
+}
+
+placessidebar row:selected:dir(rtl), .navigation-sidebar > row:selected:dir(rtl) {
+  box-shadow: inset -2px 0 @boreal_accent_hover;
+}
+
+check, radio, switch, check:backdrop, radio:backdrop, switch:backdrop {
+  background-color: @boreal_view;
+  background-image: none;
+  border-color: @boreal_border;
+  box-shadow: none;
+}
+
+check:checked, check:indeterminate, radio:checked, radio:indeterminate, switch:checked,
+check:checked:backdrop, check:indeterminate:backdrop, radio:checked:backdrop,
+radio:indeterminate:backdrop, switch:checked:backdrop {
+  color: @boreal_on_accent;
+  background-color: @boreal_accent;
+  border-color: @boreal_accent;
+}
+
+check:hover, radio:hover, switch:hover { border-color: @boreal_link; }
+check:checked:hover, check:indeterminate:hover, radio:checked:hover, radio:indeterminate:hover {
+  color: @boreal_on_accent;
+  background-color: @boreal_accent_hover;
+  background-image: none;
+}
+check:disabled, radio:disabled, switch:disabled { opacity: 0.55; }
+switch slider {
+  background-color: @boreal_muted;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+switch:checked slider { background-color: @boreal_on_accent; }
+
+scale trough, progressbar trough {
+  background-color: @boreal_hover;
+  border-color: @boreal_border;
+}
+scale highlight, progressbar progress, levelbar block.filled {
+  background-color: @boreal_accent;
+  background-image: none;
+  border-color: @boreal_accent;
+}
+scale slider, scale slider:backdrop {
+  background-color: @boreal_accent;
+  background-image: none;
+  border-color: @boreal_on_accent;
+  box-shadow: none;
+}
+
+separator, paned > separator {
+  background-color: @boreal_divider;
+}
+
+paned > separator:not(.wide), paned > separator:not(.wide):backdrop {
+  background-image: none;
+}
+
+paned > separator.wide, paned > separator.wide:backdrop {
+  background-color: @boreal_panel;
+  background-image: image(@boreal_divider), image(@boreal_divider);
+}
+
+paned > separator:hover, paned > separator:selected {
+  background-color: @boreal_link;
+}
+scrollbar, scrollbar:backdrop {
+  background-color: transparent;
+  border-color: transparent;
+}
+scrollbar slider, scrollbar slider:backdrop,
+scrollbar > range > trough > slider, scrollbar > range > trough > slider:backdrop {
+  background-color: alpha(@boreal_scroll_thumb, 0.48);
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  transition: background-color 150ms ease-out;
+}
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) slider:not(:disabled),
+scrollbar.overlay-indicator:not(.dragging):not(.hovering) > range > trough > slider:not(:disabled) {
+  background-color: alpha(@boreal_scroll_thumb, 0.48);
+  border-color: transparent;
+}
+scrollbar:hover slider, scrollbar:hover > range > trough > slider {
+  background-color: @boreal_scroll_thumb;
+}
+scrollbar slider:hover, scrollbar slider:active, scrollbar slider:hover:active,
+scrollbar > range > trough > slider:hover,
+scrollbar > range > trough > slider:active,
+scrollbar > range > trough > slider:hover:active {
+  background-color: @boreal_accent_hover;
+}
+scrollbar slider:disabled, scrollbar slider:disabled:backdrop,
+scrollbar > range > trough > slider:disabled,
+scrollbar > range > trough > slider:disabled:backdrop {
+  background-color: transparent;
+}
+
+notebook > header {
+  color: @boreal_text;
+  background-color: @boreal_panel;
+  border-color: @boreal_border;
+}
+notebook > header tab {
+  color: @boreal_muted;
+  padding: 3px 9px;
+}
+notebook > header tab:hover { background-color: @boreal_hover; }
+notebook > header tab:checked { color: @boreal_text; }
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -1px @boreal_yellow; }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 1px @boreal_yellow; }
+notebook > header.left > tabs > tab:checked { box-shadow: inset -1px 0 @boreal_yellow; }
+notebook > header.right > tabs > tab:checked { box-shadow: inset 1px 0 @boreal_yellow; }
+
+stacksidebar row.needs-attention:not(:selected) > label,
+.stack-switcher > button.needs-attention:not(:checked):not(:active) > label,
+.stack-switcher > button.needs-attention:not(:checked):not(:active) > image,
+stackswitcher > button.needs-attention:not(:checked):not(:active) > label,
+stackswitcher > button.needs-attention:not(:checked):not(:active) > image {
+  background-image: radial-gradient(farthest-side, @boreal_yellow 80%, transparent);
+  background-size: 5px 5px;
+}
+
+tooltip, tooltip.background, tooltip.background:backdrop {
+  color: @boreal_text;
+  background-color: @boreal_raised;
+  border: 1px solid mix(@boreal_border, @boreal_yellow, 0.24);
+  border-radius: 6px;
+}
+tooltip label { color: @boreal_text; }
+
+infobar.info > revealer > box {
+  color: @boreal_text;
+  background-color: @boreal_panel;
+}
+infobar.warning > revealer > box {
+  color: @boreal_orange;
+  background-color: @boreal_warning_surface;
+}
+infobar.error > revealer > box {
+  color: @boreal_red;
+  background-color: @boreal_danger_surface;
+}
+
+link, button.link:link, button.link:link > label { color: @boreal_link; }
+link:visited:not(:disabled), button.link:visited:not(:disabled),
+button.link:visited:not(:disabled) > label { color: @boreal_visited_link; }
+button.link, button.link:backdrop { background-color: transparent; }
+button.link:hover { background-color: @boreal_hover; }
+.dim-label { color: @boreal_muted; opacity: 1; }
+.warning, label.warning.dim-label { color: @boreal_orange; }
+.error { color: @boreal_red; }
+.success { color: @boreal_green; }
+.starred { color: @boreal_yellow; }
+
+/* Keep Nemo's custom canvas widgets on the same palette as standard GTK nodes. */
+.nemo-window .nemo-inactive-pane .view:not(:selected),
+.nemo-window .nemo-inactive-pane iconview {
+  background-color: @boreal_inset;
+}
+
+.nemo-window .nemo-places-sidebar .view:not(:selected),
+.nemo-window .nemo-places-sidebar .view:not(:selected):backdrop,
+.thunar .sidebar .view:not(:selected),
+.thunar .sidebar .view:not(:selected):backdrop {
+  background-color: @boreal_inset;
+}
+
+/* Only round whole items; GTK 3 draws multi-column tree selections cell by cell. */
+.nemo-window .nemo-window-pane .view:not(treeview):selected {
+  border-radius: 3px;
+}
+
+.thunar .shortcuts-pane treeview.view:selected {
+  border-radius: 3px;
+  box-shadow: inset 2px 0 @boreal_accent_hover;
+}
+
+.thunar .shortcuts-pane treeview.view:selected:dir(rtl) {
+  box-shadow: inset -2px 0 @boreal_accent_hover;
+}
+
+popover.background {
+  color: @boreal_text;
+  background-color: @boreal_raised;
+  border-color: @boreal_border;
+  border-radius: 6px;
+}
+
+.nemo-window widget > box.toolbar > button:hover:not(:disabled) image {
+  color: @boreal_icon_hover;
+}
+
+.thunar statusbar {
+  padding: 2px 6px;
+  border-top: 1px solid @boreal_divider;
+}
+
+.nemo-window .nemo-window-pane widget.entry {
+  color: @boreal_text;
+  caret-color: @boreal_text;
+  background-color: @boreal_inset;
+  background-image: none;
+  border: 1px solid @boreal_accent;
+  border-radius: 4px;
+}
+
+.nemo-window .nemo-window-pane widget.entry:selected {
+  color: @boreal_on_selection;
+  background-color: @boreal_selection;
+}
+
+.nemo-window .floating-bar {
+  color: @boreal_text;
+  background-color: @boreal_raised;
+  border: 1px solid @boreal_border;
+  border-bottom-width: 0;
+  border-radius: 4px 4px 0 0;
+}
