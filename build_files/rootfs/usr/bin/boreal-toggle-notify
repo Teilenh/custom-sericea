@@ -1,0 +1,22 @@
+#!/usr/bin/bash
+set -euo pipefail
+
+variant=$(/usr/bin/boreal-theme toggle --print-variant)
+
+case "$variant" in
+    light)
+        title="Boreal — Clair"
+        icon="weather-clear-symbolic"
+        ;;
+    dark)
+        title="Boreal — Sombre"
+        icon="weather-clear-night-symbolic"
+        ;;
+esac
+
+notify-send \
+    --app-name=Boreal \
+    --urgency=low \
+    --expire-time=2200 \
+    --icon="$icon" \
+    "$title"
