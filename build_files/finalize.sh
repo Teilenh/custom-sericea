@@ -23,6 +23,9 @@ mkdir -p /var/tmp
 find /var/tmp -mindepth 1 -delete
 chmod 1777 /var/tmp
 
+### FOR THE BOREAL THEME
+dconf update
+
 ### Image metadata, generated inside the image during the build.
 IMAGE_PRETTY_NAME=Custom-Sericea
 IMAGE_BRANCH_NORMALIZED=${IMAGE_BRANCH:-main}
