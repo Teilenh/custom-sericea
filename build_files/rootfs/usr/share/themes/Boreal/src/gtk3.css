@@ -1,0 +1,64 @@
+/* Keep Nemo's custom canvas widgets on the same palette as standard GTK nodes. */
+.nemo-window .nemo-inactive-pane .view:not(:selected),
+.nemo-window .nemo-inactive-pane iconview {
+  background-color: @boreal_inset;
+}
+
+.nemo-window .nemo-places-sidebar .view:not(:selected),
+.nemo-window .nemo-places-sidebar .view:not(:selected):backdrop,
+.thunar .sidebar .view:not(:selected),
+.thunar .sidebar .view:not(:selected):backdrop {
+  background-color: @boreal_inset;
+}
+
+/* Only round whole items; GTK 3 draws multi-column tree selections cell by cell. */
+.nemo-window .nemo-window-pane .view:not(treeview):selected {
+  border-radius: 3px;
+}
+
+.thunar .shortcuts-pane treeview.view:selected {
+  border-radius: 3px;
+  box-shadow: inset 2px 0 @boreal_accent_hover;
+}
+
+.thunar .shortcuts-pane treeview.view:selected:dir(rtl) {
+  box-shadow: inset -2px 0 @boreal_accent_hover;
+}
+
+popover.background {
+  color: @boreal_text;
+  background-color: @boreal_raised;
+  border-color: @boreal_border;
+  border-radius: 6px;
+}
+
+.nemo-window widget > box.toolbar > button:hover:not(:disabled) image {
+  color: @boreal_icon_hover;
+}
+
+.thunar statusbar {
+  padding: 2px 6px;
+  border-top: 1px solid @boreal_divider;
+}
+
+.nemo-window .nemo-window-pane widget.entry {
+  color: @boreal_text;
+  caret-color: @boreal_text;
+  background-color: @boreal_inset;
+  background-image: none;
+  border: 1px solid @boreal_accent;
+  border-radius: 4px;
+}
+
+.nemo-window .nemo-window-pane widget.entry:selected {
+  color: @boreal_on_selection;
+  background-color: @boreal_selection;
+}
+
+.nemo-window .floating-bar {
+  color: @boreal_text;
+  background-color: @boreal_raised;
+  border: 1px solid @boreal_border;
+  border-bottom-width: 0;
+  border-radius: 4px 4px 0 0;
+}

@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+
+theme="$(dirname "$0")/boreal-theme"
+variant=$("$theme" toggle --print-variant)
+
+if ! command -v notify-send >/dev/null 2>&1; then
+    exit 0
+fi
+
+case "$variant" in
+    light) title="Boreal — Clair"; icon="weather-clear-symbolic" ;;
+    dark) title="Boreal — Sombre"; icon="weather-clear-night-symbolic" ;;
+    *) exit 1 ;;
+esac
+
+notify-send --app-name=Boreal --urgency=low --expire-time=2200 --icon="$icon" "$title"

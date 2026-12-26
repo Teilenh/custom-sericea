@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Boreal
+Comment=Boreal GTK theme (light)
+
+[X-GNOME-Metatheme]
+GtkTheme=Boreal
+IconTheme=Arashi
+CursorTheme=Adwaita
+CursorSize=24

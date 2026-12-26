@@ -1,0 +1,66 @@
+# Generated from palette.json. Uses GTK 2's built-in engine.
+style "boreal-default" {
+    xthickness = 2
+    ythickness = 2
+    color["boreal_accent"] = "${accent}"
+
+    bg[NORMAL]      = "${canvas}"
+    bg[ACTIVE]      = "${pressed}"
+    bg[PRELIGHT]    = "${hover}"
+    bg[SELECTED]    = "${selection}"
+    bg[INSENSITIVE] = "${canvas}"
+
+    fg[NORMAL]      = "${text}"
+    fg[ACTIVE]      = "${text}"
+    fg[PRELIGHT]    = "${text}"
+    fg[SELECTED]    = "${on_selection}"
+    fg[INSENSITIVE] = "${disabled}"
+
+    base[NORMAL]      = "${view}"
+    base[ACTIVE]      = "${hover}"
+    base[PRELIGHT]    = "${view}"
+    base[SELECTED]    = "${selection}"
+    base[INSENSITIVE] = "${canvas}"
+
+    text[NORMAL]      = "${text}"
+    text[ACTIVE]      = "${text}"
+    text[PRELIGHT]    = "${text}"
+    text[SELECTED]    = "${on_selection}"
+    text[INSENSITIVE] = "${disabled}"
+
+    GtkWidget::focus-line-width = 2
+    GtkWidget::focus-padding = 1
+    GtkWidget::link-color = "${link}"
+    GtkWidget::visited-link-color = "${visited_link}"
+    GtkEntry::inner-border = { 6, 6, 3, 3 }
+    GtkButton::inner-border = { 7, 7, 3, 3 }
+    GtkRange::slider-width = 12
+    GtkScrollbar::min-slider-length = 28
+    GtkMenu::horizontal-padding = 4
+    GtkMenu::vertical-padding = 4
+}
+
+style "boreal-button" = "boreal-default" {
+    bg[NORMAL] = "${raised}"
+}
+
+style "boreal-chrome" = "boreal-default" {
+    bg[NORMAL] = "${panel}"
+}
+
+style "boreal-entry" = "boreal-default" {
+    base[NORMAL] = "${inset}"
+}
+
+style "boreal-tooltip" = "boreal-default" {
+    bg[NORMAL] = "${raised}"
+    fg[NORMAL] = "${text}"
+}
+
+class "GtkWidget" style "boreal-default"
+class "GtkButton" style "boreal-button"
+class "GtkEntry" style "boreal-entry"
+class "GtkMenuBar" style "boreal-chrome"
+class "GtkToolbar" style "boreal-chrome"
+class "GtkStatusbar" style "boreal-chrome"
+widget "gtk-tooltip*" style "boreal-tooltip"

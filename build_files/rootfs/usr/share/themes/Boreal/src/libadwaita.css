@@ -1,0 +1,210 @@
+window {
+  font-weight: 500;
+}
+
+/* Keep the inactive header distinct without halving its text contrast. */
+headerbar:backdrop > windowhandle,
+toolbarview > .top-bar:backdrop > windowhandle,
+toolbarview > .bottom-bar:backdrop > windowhandle {
+  filter: opacity(0.82);
+}
+
+headerbar .title, windowtitle .title, .heading {
+  font-size: 12pt;
+  font-weight: 600;
+}
+
+.title-1,
+statuspage > scrolledwindow > viewport > box > clamp > box > box > .title {
+  font-size: 14pt;
+  font-weight: 700;
+}
+
+.monospace, label.numeric, spinbutton > text {
+  font-family: "Lilex Nerd Font", monospace;
+}
+
+menubutton.pill > button, button.pill {
+  border-radius: 9px;
+}
+
+button {
+  transition-duration: 150ms;
+}
+
+statuspage button:not(.suggested-action):not(.destructive-action):not(.flat):not(:disabled) {
+  background-color: var(--card-bg-color);
+}
+
+statuspage button:hover:not(.suggested-action):not(.destructive-action):not(.flat):not(:disabled),
+button.pill:hover:not(.suggested-action):not(.destructive-action):not(.flat):not(:disabled) {
+  background-color: color-mix(in srgb, var(--boreal-hover-bg-color), var(--boreal-link-color) 12%);
+  background-image: none;
+}
+
+button:disabled, menubutton:disabled {
+  --disabled-opacity: 0.68;
+}
+
+windowcontrols > button > image {
+  border-radius: 6px;
+}
+
+windowcontrols > button:hover > image,
+button.image-button:hover:not(:disabled):not(.suggested-action):not(.destructive-action) image {
+  color: var(--boreal-icon-hover-color);
+}
+
+.page-section-content.card, .clocks-frame-group .card {
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px var(--boreal-divider-color);
+}
+
+paned > separator, .main-sidebar-container separator {
+  background-color: var(--boreal-divider-color);
+}
+
+.navigation-sidebar > row:hover:not(:selected),
+.navigation-sidebar > child:hover:not(:selected) {
+  background-color: color-mix(in srgb, var(--boreal-link-color) 14%, transparent);
+}
+
+.navigation-sidebar > row:selected, .navigation-sidebar > row:selected:hover,
+.navigation-sidebar > child:selected,
+list.boxed-list > row:selected,
+list.boxed-list-separate > row:selected {
+  color: var(--boreal-selection-fg-color);
+  background-color: var(--boreal-selection-bg-color);
+  border-radius: 3px;
+}
+
+.navigation-sidebar > row, .navigation-sidebar > child {
+  transition: background-color 150ms ease-out;
+}
+
+.navigation-sidebar > row:selected, .navigation-sidebar > child:selected,
+placessidebar row:selected {
+  box-shadow: inset 2px 0 var(--boreal-sidebar-marker-color);
+}
+
+.navigation-sidebar > row:selected:dir(rtl), .navigation-sidebar > child:selected:dir(rtl),
+placessidebar row:selected:dir(rtl) {
+  box-shadow: inset -2px 0 var(--boreal-sidebar-marker-color);
+}
+
+listview row:selected, columnview row:selected, gridview child:selected {
+  border-radius: 3px;
+}
+
+calendar > grid > label.day-number:selected {
+  color: var(--boreal-selection-fg-color);
+  background-color: var(--boreal-selection-bg-color);
+  border-radius: 3px;
+}
+
+filechooser .dialog-action-box, filechooser .dialog-action-box:backdrop {
+  border-top: 1px solid var(--boreal-divider-color);
+}
+
+stacksidebar row.needs-attention:not(:selected) > label,
+stackswitcher > button.needs-attention:not(:checked):not(:active) > label,
+stackswitcher > button.needs-attention:not(:checked):not(:active) > image {
+  background-image: radial-gradient(farthest-side, var(--boreal-detail-color) 80%, transparent);
+  background-size: 5px 5px;
+}
+
+indicatorbin.needs-attention:not(.badge) > indicator {
+  background-color: var(--boreal-detail-color);
+}
+
+scrollbar > range > trough > slider {
+  background-color: color-mix(in srgb, var(--boreal-scroll-thumb-color) 48%, transparent);
+  transition-duration: 150ms;
+}
+
+scrollbar:hover > range > trough > slider {
+  background-color: var(--boreal-scroll-thumb-color);
+}
+
+scrollbar > range > trough > slider:hover, scrollbar > range > trough > slider:active {
+  background-color: var(--boreal-sidebar-marker-color);
+}
+
+notebook > header.top > tabs > tab:checked { box-shadow: inset 0 -1px var(--boreal-detail-color); }
+notebook > header.bottom > tabs > tab:checked { box-shadow: inset 0 1px var(--boreal-detail-color); }
+notebook > header.left > tabs > tab:checked { box-shadow: inset -1px 0 var(--boreal-detail-color); }
+notebook > header.right > tabs > tab:checked { box-shadow: inset 1px 0 var(--boreal-detail-color); }
+
+tabbar tabbox:not(.single-tab) tab:selected {
+  box-shadow: inset 0 -1px var(--boreal-detail-color);
+}
+
+link, button.link { color: var(--boreal-link-color); }
+link:visited:not(:disabled), button.link:visited:not(:disabled) {
+  color: var(--boreal-visited-link-color);
+}
+
+entry:focus-within:not(:backdrop),
+spinbutton:focus-within:not(:backdrop) {
+  outline-color: var(--accent-color);
+}
+
+entry:not(.flat):not(:disabled) {
+  background-color: var(--boreal-inset-bg-color);
+}
+
+label.warning.dim-label {
+  color: var(--warning-color);
+  opacity: 1;
+}
+
+@media (prefers-color-scheme: light) {
+  .clocks-frame label.warning.dim-label {
+    color: #C02218;
+    font-weight: 600;
+  }
+
+  .clocks-frame button.destructive-action {
+    --destructive-color: #BC3027;
+    background-color: #F8E8E2;
+  }
+
+  .clocks-frame button.destructive-action:hover {
+    background-color: #F6E3DD;
+  }
+
+  .clocks-frame button.destructive-action:active,
+  .clocks-frame button.destructive-action.keyboard-activating {
+    background-color: #F4DFD8;
+  }
+}
+
+.clocks-frame scale > trough > slider:not(:disabled),
+scale:hover > trough > slider:not(:disabled) {
+  background-color: var(--accent-bg-color);
+  box-shadow: inset 0 0 0 1px var(--accent-fg-color);
+}
+
+popover > contents, tooltip.background {
+  color: var(--popover-fg-color);
+  background-color: var(--popover-bg-color);
+  border-radius: 6px;
+}
+
+popover > contents {
+  border: 1px solid var(--headerbar-border-color);
+}
+
+popover > arrow {
+  border-color: var(--headerbar-border-color);
+}
+
+tooltip.background {
+  border: 1px solid color-mix(in srgb, var(--headerbar-border-color), var(--boreal-detail-color) 24%);
+}
+
+window.dialog.message .dialog-action-area > button,
+window.messagedialog .response-area > button,
+dialog.alert .response-area > button {
+  border-radius: 6px;
+}
