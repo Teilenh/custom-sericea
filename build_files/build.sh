@@ -85,7 +85,6 @@ PACKAGES=(
   kernel-headers
   nemo-fileroller
   cloudflare-warp
-  pocillo-gtk-theme
   helium-browser-bin
   zsh-autosuggestions
   firamono-nerd-fonts
