@@ -99,6 +99,7 @@ PACKAGES=(
   sway-audio-idle-inhibit
   jetbrainsmono-nerd-fonts
   folder-color-switcher-nemo
+  lilex-nerd-fonts
   google-noto-sans-math-fonts
   google-noto-color-emoji-fonts
   google-noto-sans-symbols-2-fonts
