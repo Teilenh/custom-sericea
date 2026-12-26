@@ -70,6 +70,7 @@ PACKAGES=(
   wl-mirror
   jq
   codium
+  xapp-symbolic-icons
   pamixer
   cabextract
   xfce-polkit
