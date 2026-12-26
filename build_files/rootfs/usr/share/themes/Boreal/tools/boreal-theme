@@ -84,59 +84,6 @@ def values(variant, font=DEFAULT_FONT):
     }
 
 
-def remember():
-    for key in values("dark"):
-        if command("gsettings", "writable", SCHEMA, key) != "true":
-            raise RuntimeError(f"Réglage verrouillé : {key}")
-    path = STATE / datetime.now().strftime("avant-boreal-%Y%m%d-%H%M%S-%f")
-    path.mkdir(mode=0o700)
-    files = []
-    for item in (*MANAGED, *LEGACY, XSETTINGS):
-        stored = str(len(files))
-        present = item.exists() or item.is_symlink()
-        if present:
-            shutil.copy2(item, path / stored, follow_symlinks=False)
-        files.append([str(item), stored, present])
-    dconf = {key: command("dconf", "read", DCONF + key) for key in values("dark")}
-    faugus = {}
-    if FAUGUS.is_file():
-        preferences = get_json(FAUGUS)
-        faugus = {"theme-engine": preferences.get("theme-engine")}
-    put_json(path / "manifest.json", {"files": files, "dconf": dconf, "faugus": faugus})
-    write(STATE / "backup", str(path) + "\n")
-    print(f"Sauvegarde : {path}", flush=True)
-    return path
-
-
-def set_faugus(engine):
-    if FAUGUS.is_file():
-        preferences = get_json(FAUGUS)
-        if engine is None:
-            preferences.pop("theme-engine", None)
-        else:
-            preferences["theme-engine"] = engine
-        put_json(FAUGUS, preferences)
-
-
-def restore(backup):
-    manifest = get_json(backup / "manifest.json")
-    for location, stored, present in manifest["files"]:
-        item = Path(location)
-        item.unlink(missing_ok=True)
-        if present:
-            shutil.copy2(backup / stored, item, follow_symlinks=False)
-    for key, previous in manifest["dconf"].items():
-        if previous:
-            command("dconf", "write", DCONF + key, previous)
-        else:
-            command("gsettings", "reset", SCHEMA, key)
-    if manifest["faugus"]:
-        set_faugus(manifest["faugus"]["theme-engine"])
-    (STATE / "backup").unlink()
-    (STATE / "active.json").unlink(missing_ok=True)
-    print(f"Réglages restaurés depuis {backup}. Rouvre les applications concernées.")
-
-
 def apply(variant, mode, font=DEFAULT_FONT, *, announce=True):
     settings = values(variant, font)
     name = settings["gtk-theme"]
@@ -191,29 +138,6 @@ def apply(variant, mode, font=DEFAULT_FONT, *, announce=True):
     put_json(STATE / "active.json", {"variant": variant, "libadwaita": mode, "font": font})
     if announce:
         print(f"{name} · {font_name} · Libadwaita : {mode}. Rouvre les applications concernées.")
-
-
-def install():
-    if (STATE / "backup").exists():
-        raise RuntimeError("Boreal est déjà installé. Utilise dark, light ou adwaita.")
-    for name in ("Boreal", "Boreal-dark"):
-        theme = ROOT.with_name(name)
-        if not (theme / "gtk-4.0/gtk.css").is_file():
-            raise RuntimeError(f"Thème incomplet : {theme}")
-        link = DATA / "themes" / name
-        if link.is_symlink() and link.resolve() == theme:
-            continue
-        link.parent.mkdir(parents=True, exist_ok=True)
-        link.symlink_to(os.path.relpath(theme, link.parent.resolve()), target_is_directory=True)
-    backup = remember()
-    try:
-        for item in LEGACY:
-            item.unlink(missing_ok=True)
-        set_faugus("system")
-        apply("dark", "boreal")
-    except Exception:
-        restore(backup)
-        raise
 
 
 def main():
