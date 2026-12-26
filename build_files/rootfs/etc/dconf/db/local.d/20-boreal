@@ -1,0 +1,10 @@
+[org/gnome/desktop/interface]
+gtk-theme='Boreal-dark'
+icon-theme='Arashi'
+cursor-theme='Adwaita'
+cursor-size=24
+font-name='Raleway Medium 12'
+monospace-font-name='Lilex Nerd Font 12'
+color-scheme='prefer-dark'
+accent-color='blue'
+enable-animations=true
